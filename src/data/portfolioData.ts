@@ -53,7 +53,7 @@ export const PROFILE = {
     'Computer Science Student | Competitive Programmer | Aspiring Software Developer',
   shortRole: 'CS Student & Competitive Programmer',
   location: 'Dinajpur, Bangladesh',
-  avatarUrl: '/assets/aistudio/YeasinArafat_5bf2bdb9.png',
+  avatarUrl: '/assets/YeasinArafat_5bf2bdb9.png',
   blogUrl: 'https://yea5inarafat.blogspot.com',
   githubUsername: 'Yea5inArafat',
   githubUrl: 'https://github.com/Yea5inArafat',
