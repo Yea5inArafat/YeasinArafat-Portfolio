@@ -48,9 +48,9 @@ function TelegramIcon({className = 'w-4 h-4'}: {className?: string}) {
 
 const CONTACT_ICON_MAP: Record<
   ContactIconType,
-  {Icon: ComponentType<{className?: string}>; colorClass: string}
+  {Icon: ComponentType<{className?: string}>; colorClass: string hovarTextClass: string;}
 > = {
-  mail: {Icon: Mail, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
+  mail: {Icon: Mail, colorClass: 'text-[#b45309] dark:text-[#ffdb70]', hovarTextClass: 'group-hovar:text-emerald-600 dark:group-hovar:text-emerald-400'},
   github: {Icon: Github, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
   codeforces: {Icon: CodeforcesIcon, colorClass: ''},
   linkedin: {Icon: Linkedin, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
