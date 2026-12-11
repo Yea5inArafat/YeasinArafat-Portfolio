@@ -48,18 +48,62 @@ function TelegramIcon({className = 'w-4 h-4'}: {className?: string}) {
 
 const CONTACT_ICON_MAP: Record<
   ContactIconType,
-  {Icon: ComponentType<{className?: string}>; colorClass: string hoverTextClass: string;}
+  {
+    Icon: ComponentType<{ className?: string }>;
+    colorClass: string;
+    hoverTextClass: string;
+  }
 > = {
-  mail: {Icon: Mail, colorClass: 'text-[#b45309] dark:text-[#ffdb70]', hoverTextClass: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400'},
-  github: {Icon: Github, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
-  codeforces: {Icon: CodeforcesIcon, colorClass: ''},
-  linkedin: {Icon: Linkedin, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
-  discord: {Icon: DiscordIcon, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
-  telegram: {Icon: TelegramIcon, colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]'},
-  twitter: {Icon: Twitter, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
-  facebook: {Icon: Facebook, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
-  instagram: {Icon: Instagram, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
-  globe: {Icon: Globe, colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]'},
+  mail: {
+    Icon: Mail,
+    colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
+    hoverTextClass: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400',
+  },
+  github: {
+    Icon: Github,
+    colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
+    hoverTextClass: 'group-hover:text-[#181717] dark:group-hover:text-white',
+  },
+  codeforces: {
+    Icon: CodeforcesIcon,
+    colorClass: '',
+    hoverTextClass: 'group-hover:text-[#1F8ACB] dark:group-hover:text-[#38BDF8]',
+  },
+  linkedin: {
+    Icon: Linkedin,
+    colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
+    hoverTextClass: 'group-hover:text-[#0A66C2] dark:group-hover:text-[#4DA3FF]',
+  },
+  discord: {
+    Icon: DiscordIcon,
+    colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
+    hoverTextClass: 'group-hover:text-[#5865F2] dark:group-hover:text-[#7983F5]',
+  },
+  telegram: {
+    Icon: TelegramIcon,
+    colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]',
+    hoverTextClass: 'group-hover:text-[#0088CC] dark:group-hover:text-[#38BDF8]',
+  },
+  twitter: {
+    Icon: Twitter,
+    colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
+    hoverTextClass: 'group-hover:text-slate-950 dark:group-hover:text-white',
+  },
+  facebook: {
+    Icon: Facebook,
+    colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
+    hoverTextClass: 'group-hover:text-[#1877F2] dark:group-hover:text-[#4EA8FF]',
+  },
+  instagram: {
+    Icon: Instagram,
+    colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
+    hoverTextClass: 'group-hover:text-[#E1306C] dark:group-hover:text-[#FF5C93]',
+  },
+  globe: {
+    Icon: Globe,
+    colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]',
+    hoverTextClass: 'group-hover:text-teal-600 dark:group-hover:text-teal-300',
+  },
 };
 
 export function Sidebar() {
