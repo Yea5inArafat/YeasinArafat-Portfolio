@@ -50,7 +50,7 @@ const CONTACT_ICON_MAP: Record<
   ContactIconType,
   {Icon: ComponentType<{className?: string}>; colorClass: string hoverTextClass: string;}
 > = {
-  mail: {Icon: Mail, colorClass: 'text-[#b45309] dark:text-[#ffdb70]', hovarTextClass: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400'},
+  mail: {Icon: Mail, colorClass: 'text-[#b45309] dark:text-[#ffdb70]', hoverTextClass: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400'},
   github: {Icon: Github, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
   codeforces: {Icon: CodeforcesIcon, colorClass: ''},
   linkedin: {Icon: Linkedin, colorClass: 'text-[#b45309] dark:text-[#ffdb70]'},
