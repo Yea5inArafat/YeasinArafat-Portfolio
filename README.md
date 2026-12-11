@@ -8,7 +8,7 @@ The website brings my introduction, background, skills, projects, and contact li
 
 <!-- Add your deployed Vercel URL here -->
 
-**Portfolio:** [yea5inarafat.com](https://yea5inarafat.vercel.app)
+**Portfolio:** [yea5inarafat.vercel.app](https://yea5inarafat.vercel.app)
 
 ## About Me
 
