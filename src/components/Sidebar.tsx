@@ -49,7 +49,7 @@ function TelegramIcon({className = 'w-4 h-4'}: {className?: string}) {
 const CONTACT_ICON_MAP: Record<
   ContactIconType,
   {
-    Icon: ComponentType<{ className?: string }>;
+    Icon: ComponentType<{className?: string}>;
     colorClass: string;
     hoverTextClass: string;
   }
@@ -57,52 +57,53 @@ const CONTACT_ICON_MAP: Record<
   mail: {
     Icon: Mail,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
-    hoverTextClass: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400',
+    hoverTextClass:
+      'group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400',
   },
   github: {
     Icon: Github,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
-    hoverTextClass: 'group-hover:text-[#181717] dark:group-hover:text-white',
+    hoverTextClass: 'group-hover/item:text-[#181717] dark:group-hover/item:text-white',
   },
   codeforces: {
     Icon: CodeforcesIcon,
     colorClass: '',
-    hoverTextClass: 'group-hover:text-[#1F8ACB] dark:group-hover:text-[#38BDF8]',
+    hoverTextClass: 'group-hover/item:text-[#1F8ACB] dark:group-hover/item:text-[#38BDF8]',
   },
   linkedin: {
     Icon: Linkedin,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
-    hoverTextClass: 'group-hover:text-[#0A66C2] dark:group-hover:text-[#4DA3FF]',
+    hoverTextClass: 'group-hover/item:text-[#0A66C2] dark:group-hover/item:text-[#4DA3FF]',
   },
   discord: {
     Icon: DiscordIcon,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
-    hoverTextClass: 'group-hover:text-[#5865F2] dark:group-hover:text-[#7983F5]',
+    hoverTextClass: 'group-hover/item:text-[#5865F2] dark:group-hover/item:text-[#7983F5]',
   },
   telegram: {
     Icon: TelegramIcon,
     colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]',
-    hoverTextClass: 'group-hover:text-[#0088CC] dark:group-hover:text-[#38BDF8]',
+    hoverTextClass: 'group-hover/item:text-[#0088CC] dark:group-hover/item:text-[#38BDF8]',
   },
   twitter: {
     Icon: Twitter,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
-    hoverTextClass: 'group-hover:text-slate-950 dark:group-hover:text-white',
+    hoverTextClass: 'group-hover/item:text-slate-950 dark:group-hover/item:text-white',
   },
   facebook: {
     Icon: Facebook,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
-    hoverTextClass: 'group-hover:text-[#1877F2] dark:group-hover:text-[#4EA8FF]',
+    hoverTextClass: 'group-hover/item:text-[#1877F2] dark:group-hover/item:text-[#4EA8FF]',
   },
   instagram: {
     Icon: Instagram,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
-    hoverTextClass: 'group-hover:text-[#E1306C] dark:group-hover:text-[#FF5C93]',
+    hoverTextClass: 'group-hover/item:text-[#E1306C] dark:group-hover/item:text-[#FF5C93]',
   },
   globe: {
     Icon: Globe,
     colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]',
-    hoverTextClass: 'group-hover:text-teal-600 dark:group-hover:text-teal-300',
+    hoverTextClass: 'group-hover/item:text-teal-600 dark:group-hover/item:text-teal-300',
   },
 };
 
@@ -238,21 +239,23 @@ export function Sidebar() {
 
         <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 md:flex md:flex-col md:justify-between gap-2.5 md:gap-3.5 md:flex-1 md:min-h-0 md:overflow-y-auto pr-1">
           {SIDEBAR_CONTACTS.map((item) => {
-            const {Icon, colorClass} = CONTACT_ICON_MAP[item.icon];
+            const {Icon, colorClass, hoverTextClass} = CONTACT_ICON_MAP[item.icon];
             return (
               <li
                 key={item.id}
-                className="flex items-center gap-2.5 md:gap-3 group min-w-0"
+                className="flex items-center gap-2.5 md:gap-3 group group/item min-w-0"
               >
                 <div
                   aria-hidden="true"
-                  className="w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-slate-100 dark:bg-[#262628] border border-slate-200 dark:border-[#383838] flex items-center justify-center shrink-0 shadow-xs"
+                  className="w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-slate-100 dark:bg-[#262628] border border-slate-200 dark:border-[#383838] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover/item:scale-105"
                 >
                   <Icon className={`w-4 h-4 ${colorClass}`} />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[9px] md:text-[10px] text-slate-500 dark:text-[#8e8e8e] font-semibold tracking-wider truncate">
+                  <p
+                    className={`text-[9px] md:text-[10px] text-slate-500 dark:text-[#8e8e8e] font-semibold tracking-wider truncate transition-all duration-200 group-hover/item:font-bold ${hoverTextClass}`}
+                  >
                     {item.title}
                   </p>
                   <div className="flex items-center gap-1 min-w-0">
@@ -261,10 +264,10 @@ export function Sidebar() {
                       target={item.link.startsWith('mailto:') ? '_self' : '_blank'}
                       rel="noopener noreferrer"
                       title={item.value}
-                      className={`text-[11px] md:text-xs truncate hover:underline block flex-1 min-w-0 ${
+                      className={`text-[11px] md:text-xs truncate hover:underline block flex-1 min-w-0 transition-all duration-200 group-hover/item:font-semibold ${hoverTextClass} ${
                         item.highlight
                           ? 'text-[#0f766e] dark:text-[#0fd6ab] font-medium'
-                          : 'text-slate-700 dark:text-[#d6d6d6] hover:text-[#1c1917] dark:hover:text-[#f5f5f4]'
+                          : 'text-slate-700 dark:text-[#d6d6d6]'
                       }`}
                     >
                       {item.value}
