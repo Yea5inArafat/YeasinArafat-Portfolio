@@ -8,7 +8,7 @@ interface NavbarProps {
 
 const TABS: {id: TabId; label: string}[] = [
   {id: 'about', label: 'About'},
-  {id: 'resume', label: 'Skills'},
+  {id: 'skills', label: 'Skills'},
   {id: 'project', label: 'Project'},
 ];
 
