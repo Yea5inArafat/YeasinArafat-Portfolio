@@ -52,6 +52,7 @@ const CONTACT_ICON_MAP: Record<
     Icon: ComponentType<{className?: string}>;
     colorClass: string;
     hoverTextClass: string;
+    activeTextClass: string;
   }
 > = {
   mail: {
@@ -59,68 +60,63 @@ const CONTACT_ICON_MAP: Record<
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
     hoverTextClass:
       'group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400',
+    activeTextClass: 'text-emerald-600 dark:text-emerald-400',
   },
   github: {
     Icon: Github,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
     hoverTextClass: 'group-hover/item:text-[#181717] dark:group-hover/item:text-white',
+    activeTextClass: 'text-[#181717] dark:text-white',
   },
   codeforces: {
     Icon: CodeforcesIcon,
     colorClass: '',
     hoverTextClass: 'group-hover/item:text-[#1F8ACB] dark:group-hover/item:text-[#38BDF8]',
+    activeTextClass: 'text-[#1F8ACB] dark:text-[#38BDF8]',
   },
   linkedin: {
     Icon: Linkedin,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
     hoverTextClass: 'group-hover/item:text-[#0A66C2] dark:group-hover/item:text-[#4DA3FF]',
+    activeTextClass: 'text-[#0A66C2] dark:text-[#4DA3FF]',
   },
   discord: {
     Icon: DiscordIcon,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
     hoverTextClass: 'group-hover/item:text-[#5865F2] dark:group-hover/item:text-[#7983F5]',
+    activeTextClass: 'text-[#5865F2] dark:text-[#7983F5]',
   },
   telegram: {
     Icon: TelegramIcon,
     colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]',
     hoverTextClass: 'group-hover/item:text-[#0088CC] dark:group-hover/item:text-[#38BDF8]',
+    activeTextClass: 'text-[#0088CC] dark:text-[#38BDF8]',
   },
   twitter: {
     Icon: Twitter,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
     hoverTextClass: 'group-hover/item:text-slate-950 dark:group-hover/item:text-white',
+    activeTextClass: 'text-slate-950 dark:text-white',
   },
   facebook: {
     Icon: Facebook,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
     hoverTextClass: 'group-hover/item:text-[#1877F2] dark:group-hover/item:text-[#4EA8FF]',
+    activeTextClass: 'text-[#1877F2] dark:text-[#4EA8FF]',
   },
   instagram: {
     Icon: Instagram,
     colorClass: 'text-[#b45309] dark:text-[#ffdb70]',
     hoverTextClass: 'group-hover/item:text-[#E1306C] dark:group-hover/item:text-[#FF5C93]',
+    activeTextClass: 'text-[#E1306C] dark:text-[#FF5C93]',
   },
   globe: {
     Icon: Globe,
     colorClass: 'text-[#0f766e] dark:text-[#0fd6ab]',
     hoverTextClass: 'group-hover/item:text-teal-600 dark:group-hover/item:text-teal-300',
+    activeTextClass: 'text-teal-600 dark:text-teal-300',
   },
 };
-
-const getActiveTouchColorClass = (hoverClass: string) =>
-  hoverClass
-    .split(' ')
-    .map((cls) => {
-      if (cls.startsWith('dark:group-hover/item:')) {
-        return `dark:${cls.replace('dark:group-hover/item:', '')}`;
-      }
-      if (cls.startsWith('group-hover/item:')) {
-        return cls.replace('group-hover/item:', '');
-      }
-      return '';
-    })
-    .filter(Boolean)
-    .join(' ');
 
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -286,9 +282,9 @@ export function Sidebar() {
           className="grid grid-cols-1 min-[420px]:grid-cols-2 md:flex md:flex-col md:justify-between gap-2.5 md:gap-3.5 md:flex-1 md:min-h-0 md:overflow-y-auto pr-1"
         >
           {SIDEBAR_CONTACTS.map((item) => {
-            const {Icon, colorClass, hoverTextClass} = CONTACT_ICON_MAP[item.icon];
+            const {Icon, colorClass, hoverTextClass, activeTextClass} =
+              CONTACT_ICON_MAP[item.icon];
             const isTouched = touchedId === item.id;
-            const activeColorClass = isTouched ? getActiveTouchColorClass(hoverTextClass) : '';
 
             return (
               <li
@@ -307,8 +303,10 @@ export function Sidebar() {
 
                 <div className="min-w-0 flex-1">
                   <p
-                    className={`text-[9px] md:text-[10px] text-slate-500 dark:text-[#8e8e8e] font-semibold tracking-wider truncate transition-all duration-200 group-hover/item:font-bold ${hoverTextClass} ${
-                      isTouched ? `font-bold ${activeColorClass}` : ''
+                    className={`text-[9px] md:text-[10px] tracking-wider truncate transition-all duration-200 group-hover/item:font-bold ${hoverTextClass} ${
+                      isTouched
+                        ? `font-bold ${activeTextClass}`
+                        : 'text-slate-500 dark:text-[#8e8e8e] font-semibold'
                     }`}
                   >
                     {item.title}
@@ -320,17 +318,21 @@ export function Sidebar() {
                       rel="noopener noreferrer"
                       title={item.value}
                       className={`text-[11px] md:text-xs truncate hover:underline block flex-1 min-w-0 transition-all duration-200 group-hover/item:font-semibold ${hoverTextClass} ${
-                        isTouched ? `font-semibold ${activeColorClass}` : ''
-                      } ${
-                        item.highlight
-                          ? 'text-[#0f766e] dark:text-[#0fd6ab] font-medium'
-                          : 'text-slate-700 dark:text-[#d6d6d6]'
+                        isTouched
+                          ? `font-semibold underline ${activeTextClass}`
+                          : item.highlight
+                            ? 'text-[#0f766e] dark:text-[#0fd6ab] font-medium'
+                            : 'text-slate-700 dark:text-[#d6d6d6]'
                       }`}
                     >
                       {item.value}
                     </a>
                     {item.link.startsWith('http') && (
-                      <ExternalLink className="w-2.5 h-2.5 text-slate-400 dark:text-[#666] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                      <ExternalLink
+                        className={`w-2.5 h-2.5 text-slate-400 dark:text-[#666] transition-opacity shrink-0 ${
+                          isTouched ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                        }`}
+                      />
                     )}
                   </div>
                 </div>
