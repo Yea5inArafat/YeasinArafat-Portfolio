@@ -26,7 +26,7 @@ function getRadarPoint(index: number, radius: number) {
   };
 }
 
-export function ResumeSection() {
+export function SkillsSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(1);
   const activeSkill = SKILLS[activeSkillIndex] ?? SKILLS[0];
 
@@ -40,7 +40,7 @@ export function ResumeSection() {
       <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 md:pt-6">
         <div className="min-w-0">
           <h2 className="text-[clamp(1.5rem,3vw,1.875rem)] font-semibold text-slate-900 dark:text-white tracking-tight article-title-underline inline-block">
-            Resume
+            Skills
           </h2>
         </div>
       </header>
