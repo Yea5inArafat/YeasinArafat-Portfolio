@@ -19,7 +19,7 @@ Currently, I'm strengthening my skills in C++, Java, DSA, and software developme
 ## What's Inside
 
 - **About** — A short introduction, current interests, and learning focus.
-- **Resume** — Education, skills, and areas of technical interest.
+- **Skills** — Education, skills, and areas of technical interest.
 - **Projects** — Selected projects and development work.
 - **Contact & Social Links** — Ways to connect through my profiles and email.
 - **Responsive Layout** — Designed to work across desktop, tablet, and mobile screens.
