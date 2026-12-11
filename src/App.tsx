@@ -3,7 +3,7 @@ import {AboutSection} from './components/AboutSection';
 import {Footer} from './components/Footer';
 import {Navbar} from './components/Navbar';
 import {ProjectSection} from './components/ProjectSection';
-import {ResumeSection} from './components/ResumeSection';
+import {SkillsSection} from './components/SkillsSection';
 import {Sidebar} from './components/Sidebar';
 import {ThemeProvider} from './context/ThemeContext';
 import {TabId} from './data/portfolioData';
@@ -47,7 +47,7 @@ export default function App() {
 
                 <div className="pt-2 md:pt-4 flex-1 md:h-full flex flex-col">
                   {activeTab === 'about' && <AboutSection />}
-                  {activeTab === 'resume' && <ResumeSection />}
+                  {activeTab === 'skills' && <SkillsSection />}
                   {activeTab === 'project' && <ProjectSection />}
                 </div>
               </div>
