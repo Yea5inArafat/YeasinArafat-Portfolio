@@ -1,4 +1,4 @@
-import {ComponentType, MouseEvent, useEffect, useRef, useState} from 'react';
+import {ComponentType, MouseEvent, TouchEvent, useEffect, useRef, useState} from 'react';
 import {
   Check,
   ChevronDown,
@@ -107,9 +107,25 @@ const CONTACT_ICON_MAP: Record<
   },
 };
 
+const getActiveTouchColorClass = (hoverClass: string) =>
+  hoverClass
+    .split(' ')
+    .map((cls) => {
+      if (cls.startsWith('dark:group-hover/item:')) {
+        return `dark:${cls.replace('dark:group-hover/item:', '')}`;
+      }
+      if (cls.startsWith('group-hover/item:')) {
+        return cls.replace('group-hover/item:', '');
+      }
+      return '';
+    })
+    .filter(Boolean)
+    .join(' ');
+
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [touchedId, setTouchedId] = useState<string | null>(null);
   const [imgError, setImgError] = useState(false);
   const [contentHeight, setContentHeight] = useState(560);
   const listWrapperRef = useRef<HTMLDivElement>(null);
@@ -141,6 +157,31 @@ export function Sidebar() {
     window.setTimeout(() => {
       setCopiedId((current) => (current === id ? null : current));
     }, 2000);
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLUListElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+    const itemEl = targetEl?.closest<HTMLElement>('[data-contact-id]');
+    setTouchedId(itemEl?.dataset.contactId ?? null);
+  };
+
+  const handleTouchMove = (e: TouchEvent<HTMLUListElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+
+    const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+    const itemEl = targetEl?.closest<HTMLElement>('[data-contact-id]');
+    const nextId = itemEl?.dataset.contactId ?? null;
+
+    if (nextId !== touchedId) {
+      setTouchedId(nextId);
+    }
+  };
+
+  const clearTouchHighlight = () => {
+    setTouchedId(null);
   };
 
   return (
@@ -237,24 +278,38 @@ export function Sidebar() {
           className="h-[1px] bg-slate-200 dark:bg-[#383838] my-2.5 md:my-3.5 shrink-0"
         />
 
-        <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 md:flex md:flex-col md:justify-between gap-2.5 md:gap-3.5 md:flex-1 md:min-h-0 md:overflow-y-auto pr-1">
+        <ul
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={clearTouchHighlight}
+          onTouchCancel={clearTouchHighlight}
+          className="grid grid-cols-1 min-[420px]:grid-cols-2 md:flex md:flex-col md:justify-between gap-2.5 md:gap-3.5 md:flex-1 md:min-h-0 md:overflow-y-auto pr-1"
+        >
           {SIDEBAR_CONTACTS.map((item) => {
             const {Icon, colorClass, hoverTextClass} = CONTACT_ICON_MAP[item.icon];
+            const isTouched = touchedId === item.id;
+            const activeColorClass = isTouched ? getActiveTouchColorClass(hoverTextClass) : '';
+
             return (
               <li
                 key={item.id}
+                data-contact-id={item.id}
                 className="flex items-center gap-2.5 md:gap-3 group group/item min-w-0"
               >
                 <div
                   aria-hidden="true"
-                  className="w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-slate-100 dark:bg-[#262628] border border-slate-200 dark:border-[#383838] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover/item:scale-105"
+                  className={`w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-slate-100 dark:bg-[#262628] border border-slate-200 dark:border-[#383838] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover/item:scale-105 ${
+                    isTouched ? 'scale-105' : ''
+                  }`}
                 >
                   <Icon className={`w-4 h-4 ${colorClass}`} />
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <p
-                    className={`text-[9px] md:text-[10px] text-slate-500 dark:text-[#8e8e8e] font-semibold tracking-wider truncate transition-all duration-200 group-hover/item:font-bold ${hoverTextClass}`}
+                    className={`text-[9px] md:text-[10px] text-slate-500 dark:text-[#8e8e8e] font-semibold tracking-wider truncate transition-all duration-200 group-hover/item:font-bold ${hoverTextClass} ${
+                      isTouched ? `font-bold ${activeColorClass}` : ''
+                    }`}
                   >
                     {item.title}
                   </p>
@@ -265,6 +320,8 @@ export function Sidebar() {
                       rel="noopener noreferrer"
                       title={item.value}
                       className={`text-[11px] md:text-xs truncate hover:underline block flex-1 min-w-0 transition-all duration-200 group-hover/item:font-semibold ${hoverTextClass} ${
+                        isTouched ? `font-semibold ${activeColorClass}` : ''
+                      } ${
                         item.highlight
                           ? 'text-[#0f766e] dark:text-[#0fd6ab] font-medium'
                           : 'text-slate-700 dark:text-[#d6d6d6]'
