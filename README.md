@@ -8,7 +8,7 @@ The website brings my introduction, background, skills, projects, and contact li
 
 <!-- Add your deployed Vercel URL here -->
 
-**Portfolio:** `https://your-portfolio.vercel.app`
+**Portfolio:** `https://yea5inarafat.vercel.app`
 
 ## About Me
 
@@ -44,8 +44,8 @@ Currently, I'm strengthening my skills in C++, Java, DSA, and software developme
 ### Installation
 
 ```bash
-git clone https://github.com/Yea5inArafat/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/Yea5inArafat/YeasinArafat-Portfolio.git
+cd YeasinArafat-Portfolio
 npm install
 npm run dev
 ```
@@ -66,21 +66,6 @@ npm run preview
 
 The optimized production files are generated in the `dist/` directory.
 
-## Deploy with Vercel
-
-1. Push the project to a GitHub repository.
-2. Sign in to [Vercel](https://vercel.com/) and select **Add New → Project**.
-3. Import the GitHub repository.
-4. Use the following build settings:
-
-   | Setting | Value |
-   | --- | --- |
-   | Framework Preset | Vite |
-   | Install Command | `npm install` |
-   | Build Command | `npm run build` |
-   | Output Directory | `dist` |
-
-5. Select **Deploy**. Future pushes to the connected Git branch can trigger automatic deployments.
 
 ## Connect With Me
 
