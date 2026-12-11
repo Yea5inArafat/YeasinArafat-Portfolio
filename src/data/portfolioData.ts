@@ -1,4 +1,4 @@
-export type TabId = 'about' | 'resume' | 'project';
+export type TabId = 'about' | 'skills' | 'project';
 
 export type ContactIconType =
   | 'mail'
